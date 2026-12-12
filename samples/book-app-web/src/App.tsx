@@ -42,6 +42,12 @@ export default function App() {
   const [filters, setFilters] = useState<BookFiltersState>(defaultFilters);
   const genres = useMemo(() => [...new Set(books.map((book) => book.genre))].sort(), []);
   const filteredBooks = useMemo(() => filterBooks(books, filters), [filters]);
+  const activeFilterCount = [
+    filters.searchTerm.trim() !== "",
+    filters.selectedGenre !== "all",
+    filters.readingStatus !== "all"
+  ].filter(Boolean).length;
+  const hasActiveFilters = activeFilterCount > 0;
 
   return (
     <main className="app-shell">
@@ -61,11 +67,14 @@ export default function App() {
         searchTerm={filters.searchTerm}
         selectedGenre={filters.selectedGenre}
         readingStatus={filters.readingStatus}
+        activeFilterCount={activeFilterCount}
+        hasActiveFilters={hasActiveFilters}
         onSearchTermChange={(searchTerm) => setFilters((current) => ({ ...current, searchTerm }))}
         onGenreChange={(selectedGenre) => setFilters((current) => ({ ...current, selectedGenre }))}
         onReadingStatusChange={(readingStatus) =>
           setFilters((current) => ({ ...current, readingStatus }))
         }
+        onClearFilters={() => setFilters(defaultFilters)}
       />
 
       <section className="book-results" aria-live="polite">

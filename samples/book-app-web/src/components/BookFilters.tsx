@@ -6,9 +6,12 @@ type BookFiltersProps = {
   searchTerm: string;
   selectedGenre: string;
   readingStatus: ReadingStatus;
+  activeFilterCount: number;
+  hasActiveFilters: boolean;
   onSearchTermChange: (value: string) => void;
   onGenreChange: (value: string) => void;
   onReadingStatusChange: (value: ReadingStatus) => void;
+  onClearFilters: () => void;
 };
 
 export function BookFilters({
@@ -16,9 +19,12 @@ export function BookFilters({
   searchTerm,
   selectedGenre,
   readingStatus,
+  activeFilterCount,
+  hasActiveFilters,
   onSearchTermChange,
   onGenreChange,
-  onReadingStatusChange
+  onReadingStatusChange,
+  onClearFilters
 }: BookFiltersProps) {
   return (
     <section className="filters" aria-label="Book filters">
@@ -55,6 +61,20 @@ export function BookFilters({
           <option value="unread">Unread</option>
         </select>
       </label>
+
+      {activeFilterCount > 0 && (
+        <p className="active-filter-count" lang="es" role="status">
+          {activeFilterCount === 1
+            ? "1 filtro activo"
+            : `${activeFilterCount} filtros activos`}
+        </p>
+      )}
+
+      {hasActiveFilters && (
+        <button className="clear-filters-button" type="button" lang="es" onClick={onClearFilters}>
+          Limpiar filtros
+        </button>
+      )}
     </section>
   );
 }
